@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            color: #333;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #222;
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .rock {
+            background-color: #ff7675;
+        }
+
+        .paper {
+            background-color: #74b9ff;
+        }
+
+        .scissors {
+            background-color: #55efc4;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .choice {
+            font-size: 22px;
+            margin: 10px;
+        }
+
+        .emoji {
+            font-size: 50px;
+        }
+
+        #result {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .win { color: green; }
+        .lose { color: red; }
+        .tie { color: orange; }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎮 Rock Paper Scissors</h1>
+
+    <div class="container">
+        <button class="rock" onclick="playGame('rock')">🪨 Rock</button>
+        <button class="paper" onclick="playGame('paper')">📄 Paper</button>
+        <button class="scissors" onclick="playGame('scissors')">✂️ Scissors</button>
+    </div>
+
+    <div class="result-box">
+        <div id="userChoice" class="choice"></div>
+        <div id="computerChoice" class="choice"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function getEmoji(choice) {
+            if (choice === 'rock') return '🪨';
+            if (choice === 'paper') return '📄';
+            if (choice === 'scissors') return '✂️';
+        }
+
+        function playGame(userChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+            let resultText = "";
+            let resultClass = "";
+
+            if (userChoice === computerChoice) {
+                resultText = "It's a Tie!";
+                resultClass = "tie";
+            } else if (
+                (userChoice === 'rock' && computerChoice === 'scissors') ||
+                (userChoice === 'paper' && computerChoice === 'rock') ||
+                (userChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                resultText = "You Win! 🎉";
+                resultClass = "win";
+            } else {
+                resultText = "Computer Wins! 💻";
+                resultClass = "lose";
+            }
+
+            document.getElementById("userChoice").innerHTML =
+                "You: " + getEmoji(userChoice);
+
+            document.getElementById("computerChoice").innerHTML =
+                "Computer: " + getEmoji(computerChoice);
+
+            const resultDiv = document.getElementById("result");
+            resultDiv.textContent = resultText;
+            resultDiv.className = resultClass;
+        }
+    </script>
+
+</body>
+</html>
